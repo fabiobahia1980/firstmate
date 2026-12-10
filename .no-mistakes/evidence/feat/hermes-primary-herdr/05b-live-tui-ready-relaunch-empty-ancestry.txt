@@ -1,0 +1,18 @@
+# Live installed Hermes launcher identity (real TUI process, isolated lab)
+# hermes --version: Hermes Agent v1.0.0 (2026.9.24) · stable · local 2e0157dd9307
+# lab tmux pane pid: 93580
+# live launcher process:
+93582 93580 ~/.hermes/tools/python-3.14.9+20261021-darwin-arm64/bin/python3
+# its argv (truncated to the interpreter, -I, -c and the first payload words):
+~/.hermes/tools/python-3.14.9+20261021-darwin-arm64/bin/python3 -I -I -c import sys, runpy; sys.path.insert(0, '~/.hermes/hermes-agent'); sys.argv =
+# product identity probe: bin/fm-harness.sh ancestry 93582
+# rc=0
+# tmux pane capture (last 8 lines):
+ │  18 tools · 43 skills · /help for commands                               │  ┃
+ │                                                                          │  ┃
+ ╰──────────────────────────────────────────────────────────────────────────╯  ┃
+                                                                               ┃
+
+
+ ─ ready │  │ 2m 35s │ 1 session                 ─ …/01M9GVH0R5VEWBMDVWMHX2EE63
+ ❯ Try "refactor the auth module"

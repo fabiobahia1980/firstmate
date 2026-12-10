@@ -1,0 +1,36 @@
+# Scenario evidence: Hermes session identity, lock claim, and honest refusal
+# Host: macOS 27.3, Hermes Agent v1.0.0 (same python -I -c launcher class as 0.23.6)
+# All runs used disposable fm-lab-* homes minted by bin/fm-lab-home.sh and a
+# detached real python process whose argv carries the launcher's exact
+# `-I -c import os, re, sys ... hermes_bootstrap ...` shape.
+
+## A. A Hermes-shaped session claims the fleet lock (fresh lab home)
+$ python3 -I -c '<launcher payload: import os, re, sys ... hermes_bootstrap ...>' bash bin/fm-lock.sh
+--- result ---
+OWN_PID=99266
+RC=0
+---STDOUT---
+lock acquired: harness pid 99266
+---STDERR---
+
+=== state/.lock line 1 ===
+99266
+=== after the fixture exits ===
+$ FM_HOME=<lab> bin/fm-lock.sh status
+lock: stale (pid 99266 dead or not a harness)
+
+The lock recorded exactly the launcher-shaped session pid, not a child shell.
+
+## B. Session start refuses the lock for a protocol-less harness (fresh lab home)
+Same launcher-shaped ancestry, running bin/fm-session-start.sh with FM_HOME=<lab>:
+RC=0
+LOCK
+--------------------------------------------------------------------------------
+error: harness 'hermes' has no supervision protocol; this session does not take the fleet lock
+●  READ-ONLY SESSION - FLEET LOCK OWNERSHIP WAS NOT VERIFIED
+●  error: harness 'hermes' has no supervision protocol; this session does not take the fleet lock
+●  Skipping every mutating step: ...
+- no state/.lock file was created:
+total 0
+drwxr-xr-x@ 2 oibaf staff 64 Dec 10 18:01 .
+drwx------@ 8 oibaf staff 256 Dec 10 18:01 ..

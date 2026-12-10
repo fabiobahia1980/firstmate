@@ -1,0 +1,18 @@
+# Scenario evidence: an unexpected renderer fault must NOT cost a healthy
+# supported harness its fleet lock (adversarial boundary).
+# The real product tree was copied to a throwaway root and only
+# bin/fm-supervision-instructions.sh was replaced with `exit 4`, then
+# bin/fm-session-start.sh was driven from a live process whose ancestry is a
+# claude-named harness (exec -a claude bash), FM_HOME=<fresh lab home>.
+
+LOCK
+--------------------------------------------------------------------------------
+warning: the supervision protocol renderer failed (exit 4); keeping the fleet lock
+lock acquired: harness pid 14555
+
+RC=0
+=== state/.lock line 1 ===
+14555
+
+The session kept the lock and named the fault, instead of falling into the
+read-only banner the exit-3 verdict triggers.

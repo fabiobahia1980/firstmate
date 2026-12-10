@@ -1,0 +1,31 @@
+# Scenario evidence: identity on macOS is lost after Hermes' venv-sync
+# relaunch wrapper. This is a reachable state of the same live TUI (first run
+# in a fresh HERMES_HOME, or after a dependency sync), and the change's own
+# contract says a 0.23+ `-c` payload that begins with an import and carries a
+# hermes import token is Hermes.
+#
+# Real installed Hermes TUI launched in an isolated lab tmux pane with
+# HOME/HERMES_HOME pointed at the disposable lab; the TUI reached its composer
+# ("ready", ❯ prompt) in this same process.
+
+## Steady state, no venv sync (fresh launch with dependencies present):
+$ ps -o args= -p <tui-pid>
+.../python3 -I -c import os, re, sys\012import contextlib, hashlib, io, ...
+$ bin/fm-harness.sh ancestry <tui-pid>
+comm hermes
+
+## After the venv-sync relaunch (same TUI, composer ready):
+$ ps -o args= -p <tui-pid> | cut -c1-170
+.../python3 -I -I -c import sys, runpy; sys.path.insert(0, '~/.hermes/hermes-agent'); sys.argv =
+$ ps -o args= -p <tui-pid>   # full payload
+... -c import sys, runpy; ...; sys._hermes_relaunched = True; exec("import os, re, sys\n... hermes_bootstrap ... hermes_cli.main ...")
+$ bin/fm-harness.sh ancestry <tui-pid>
+(no output)
+rc=0
+
+Cause: on macOS there is no /proc/pid/cmdline, so the matcher sees ps-flattened
+args. The payload's first token is `import` (no trailing space), so the NUL-argv
+arm does not apply, and the conservative ps fallback requires the literal
+`-c import os, re, sys` opening that the relaunch wrapper replaces with
+`-c import sys, runpy;`. On Linux the NUL argv arm accepts this payload
+(it begins with `import ` and contains hermes_bootstrap).

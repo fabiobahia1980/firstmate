@@ -1,0 +1,13 @@
+# Scenario evidence: a live installed Hermes TUI is recognised as the harness
+# (steady state, dependencies present, no venv-sync relaunch).
+# Hermes Agent v1.0.0 launched in an isolated lab tmux pane with
+# HOME/HERMES_HOME in the disposable lab; process pid 15790 under the pane.
+$ hermes --version
+Hermes Agent v1.0.0 (2026.9.24) · stable · local 2e0157dd9307
+$ ps -o pid=,ppid=,comm= -p 15790
+15790 15713 ~/.hermes/tools/python-3.14.9+20261021-darwin-arm64/bin/python3
+$ ps -o args= -p 15790 | cut -c1-200
+.../python3 -I -c import os, re, sys\012import contextlib, hashlib, io, pathlib, shutil, subprocess\012...
+$ bin/fm-harness.sh ancestry 15790
+comm hermes
+rc=0

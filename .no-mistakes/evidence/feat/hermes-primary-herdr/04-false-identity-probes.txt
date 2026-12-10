@@ -1,0 +1,28 @@
+# Scenario evidence: a ~/.hermes path or a quoted hermes import in an unrelated
+# argv must not claim the harness anchor (adversarial identity boundary).
+# Real live python processes, detached so their only ancestor is init.
+
+## A. Detached probe running a script under ~/.hermes/cache/scratch
+$ ps -o pid=,ppid=,args= -p <probe-pid>
+23127 23126 .../Python .../.hermes/cache/scratch/probe.py
+$ bin/fm-harness.sh ancestry <probe-pid>
+(no output)
+rc=0
+
+## B. Detached probe whose -c payload only spells the import in a quoted string
+args: .../Python -c print("from hermes_bootstrap import launch"); import time; time.sleep(60)
+$ bin/fm-harness.sh ancestry <probe-pid>
+(no output)
+rc=0
+
+## C. Direct structural matcher (independent of ancestry)
+$ . bin/fm-hermes-process-lib.sh; fm_hermes_process_matches "$(ps -o args= -p <pid>)" <pid>
+pid 20366: hermes rejected   # ~/.hermes path in argv
+pid 20368: hermes rejected   # quoted "from hermes_bootstrap import launch"
+
+## D. fm-lock.sh under a detached shell with no harness ancestor
+$ FM_HOME=<fresh lab> bash bin/fm-lock.sh
+RC=1
+---STDERR---
+error: cannot locate harness process in ancestry
+(no state/.lock created)

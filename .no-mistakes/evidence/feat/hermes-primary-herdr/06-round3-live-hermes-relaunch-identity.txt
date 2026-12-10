@@ -1,0 +1,104 @@
+# Round 3 live evidence: Hermes venv-sync relaunch wrapper identity on macOS
+
+Environment: macOS 27.3 (Darwin arm64), Hermes Agent v1.0.0 (2026.9.24), git install.
+All Hermes/primary fixtures ran in disposable `/tmp/fm-lab-*` homes created with
+`bin/fm-lab-home.sh create`, on a private tmux socket, and were torn down in the
+same evidence turn. This re-drives the round-2 regression fix in
+`bin/fm-hermes-process-lib.sh` (accept the `-c import sys, runpy;` relaunch
+opening in the ps fallback).
+
+## 1. A live installed Hermes TUI after the venv-sync relaunch is identified (was failing)
+
+Fresh isolated `HOME`/`HERMES_HOME`; the real installed launcher performed its
+first-run dependency/plugin sync and re-executed itself. The TUI reached its
+composer ("ready", `❯` prompt) in the *relaunched* process.
+
+```
+$ hermes --version
+Hermes Agent v1.0.0 (2026.9.24) · stable · local 2e0157dd9307
+
+$ ps -o args= -p 71116 | cut -c1-260
+.../python3 -I -I -c import sys, runpy; sys.path.insert(0, '~/.hermes/hermes-agent');
+sys.argv = ['-c', '--tui']; sys._hermes_relaunched = True; exec("import os, re, sys\nimport contextl...
+
+$ bin/fm-harness.sh ancestry 71116
+comm hermes
+rc=0
+
+$ tmux capture-pane -p -t hermes
+ │  Session: 51988e2f                                                               │
+ ─ ready │  │ 12s │ voice off │ 1 session                                                ─ …/01M9GVH0R5VEWBMDVWMHX2EE63
+ ❯ Try "write a test for…"
+
+$ ps -o pid=,ppid=,comm=,args= -p 72741 | cut -c1-160
+72741 71116 ~/.he ... node --expose-gc ~/.hermes/hermes-agent/ui-tui/dist/entry.js
+```
+
+Before the fix this same post-relaunch argv produced no ancestry output
+(round-1 evidence `05b-live-tui-ready-relaunch-empty-ancestry.txt`).
+
+## 2. A Hermes session in the relaunch-wrapper shape holds the fleet lock
+
+A detached (double-fork + setsid, reparented to pid 1) process whose own argv is
+the real relaunch-wrapper opening and carries a Hermes token ran the real
+`bin/fm-lock.sh` against a marked lab home. The recorded lock owner equals the
+fixture's own pid, proving the wrapper-shaped ancestor was the identified harness.
+
+```
+$ .../python3 -I -I -c import sys, runpy; sys.path.insert(...); sys._hermes_relaunched = True;
+    exec("... from hermes_bootstrap import launch ...")   # spawns bash bin/fm-lock.sh
+lock acquired: harness pid 71403
+
+$ cat lock-result.txt
+FIXTURE_PID=71403
+LOCK_RC=0
+
+$ cat state/.lock
+71403
+```
+
+## 3. A Hermes primary is refused the fleet lock honestly, and takes none
+
+Real `bin/fm-session-start.sh` run from the same wrapper-shaped Hermes ancestor
+with `FM_HERMES_HARNESS=hermes` against a marked lab home:
+
+```
+error: harness 'hermes' has no supervision protocol; this session does not take the fleet lock
+●  READ-ONLY SESSION - FLEET LOCK OWNERSHIP WAS NOT VERIFIED
+●  error: harness 'hermes' has no supervision protocol; this session does not take the fleet lock
+●  Skipping every mutating step: ...
+stderr: error: hermes is a crewmate/scout adapter only; primary supervision is unsupported
+
+$ ls -l state/.lock
+ls: /tmp/fm-lab-hermes-refuse/state/.lock: No such file or directory
+```
+
+## 4. Adversarial negatives still rejected (no over-admission from the widened pattern)
+
+Live python processes; `bin/fm-harness.sh ancestry <pid>` walks past each one to
+the enclosing claude session, so neither is claimed as Hermes:
+
+```
+$ python3 -c 'import os, sys; _="from hermes_bootstrap import launch"; sleep...'   # Hermes token, wrong opening
+comm claude
+
+$ python3 -I -I -c 'import sys, runpy; sleep...'                                    # wrapper opening, no Hermes token
+comm claude
+```
+
+## 5. A supported harness still takes the lock (regression)
+
+Real `bin/fm-lock.sh` from the gate shell (claude ancestry) against a marked lab
+home: `lock acquired: harness pid 21426`; `state/.lock` = `21426`.
+
+## 6. Targeted automated checks on macOS
+
+```
+$ bash bin/fm-test-run.sh tests/fm-hermes-harness.test.sh
+FM_TEST_END ... exit=0 duration_ms=20598
+(all assertions pass, including the new relaunch-wrapper positive and the
+procfs-only NUL-argv assertion now correctly skipped on macOS)
+
+$ bash bin/fm-test-run.sh tests/fm-session-lock-ancestry.test.sh
+FM_TEST_END ... exit=0 duration_ms=262281
+```
