@@ -1,0 +1,4 @@
+== control E: real venv-sync relaunch wrapper shape
+$ ps -o args= -p 11842
+/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -I -c import sys, runpy; sys.path.insert(0, "/opt/hermes-agent"); sys._hermes_relaunched = True; _nested = "import os, re, sys; from hermes_bootstrap import launch"\012import 
+verdict: [comm hermes]  (expected: comm hermes)

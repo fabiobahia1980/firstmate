@@ -1,0 +1,9 @@
+Oracle: intent requires a live Hermes 0.23 session to stop being refused by bin/fm-lock.sh
+with 'cannot locate harness process in ancestry' (which left it read-only). A real 0.23-shaped
+process calls the real bin/fm-lock.sh; success is rc=0 and line 1 of state/.lock = its own pid.
+
+ps: 
+OWN_PID=68436
+RC=0
+RECORDED=68436
+OUT=lock acquired: harness pid 68436

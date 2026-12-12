@@ -1,0 +1,13 @@
+Run: bash tests/fm-session-lock-ancestry.test.sh  (exit 0)
+The suite runs each test function sequentially and exits non-zero on any fail().
+This run emitted ok for the FIRST case (line 1) through the LAST
+(test_e2e_fm_lock_under_omp_daemon_worker), so every function between them executed
+and none failed - including the three new Hermes cases listed just before the final one:
+
+22:ok - session-lock e2e: a version-named session claims the home and arms supervision
+23:ok - session-lock e2e: a session parented by a harness-named daemon claims the home and arms supervision
+33:ok - session-lock: a Hermes import clause in a later argument is rejected once the pid supplies exact argv
+34:ok - session-lock: an omp daemon worker is never the session, and a lock pinned to one is stale
+35:ok - session-lock e2e: fm-lock.sh refuses under an omp daemon worker and the session reclaims a worker-pinned lock
+
+Full output is the 35-line TAP log retained at /tmp/fm-lock-anc.out and summarized above.

@@ -1,0 +1,15 @@
+Same live argv, run through the base (5091e53) and target (fa86e99) matcher libraries.
+Oracle: the intent states the pre-0.23 matcher REJECTED every -c payload and the change
+must ACCEPT the launcher shapes - so base=rejected, target=matched proves the regression fix.
+
+$ ps -o args= -p 12915
+/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -I -c import os, re, sys, time
+_hermes_token = "from hermes_bootstrap import launch"
+if os.fork() > 0: os._exit(0)
+os.setsid()
+if os.fork() > 0: os._exit(0)
+open(os.environ["PIDFILE"], "w").write(str(os.getpid()))
+time.sleep(120)
+
+base   fm_hermes_process_matches: rejected
+target fm_hermes_process_matches: matched

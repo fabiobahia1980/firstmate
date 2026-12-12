@@ -1,0 +1,38 @@
+Scenarios driven against real spawned interpreter processes via the real CLI
+bin/fm-harness.sh ancestry <pid>. Exit-with 'comm hermes' = harness; blank = not a harness.
+
+=== POSITIVE: steady-state 0.23 launcher shape
+$ ps -o args= -p <pid>
+  .../Python -I -c import os, re, sys, time
+_hermes_token = "from hermes_bootstrap import launch" ...
+verdict: comm hermes   (PASS - identity restored on the 0.23 -c payload)
+
+=== POSITIVE: venv-sync relaunch wrapper shape (opening 'import sys, runpy;')
+$ ps -o args= -p <pid>
+  .../Python -I -c import sys, runpy; ... _nested = "import os, re, sys; from hermes_bootstrap import launch" ...
+verdict: comm hermes   (PASS - wrapper opening accepted)
+
+=== NEGATIVE A: payload does NOT open with the launcher program (Hermes name only as printed text)
+$ ps -o args= -p <pid>
+  .../Python -I -c import time
+print('from hermes_bootstrap import launch') ...
+verdict: (blank)       (PASS - not a harness)
+
+=== NEGATIVE B: installed ~/.hermes path in an unrelated argv
+  python3 .../fakehome/.hermes/cache/scratch/probe.py
+verdict: (blank)       (PASS - an install path alone is not identity)
+
+=== NEGATIVE C: bare Hermes token, no launcher opening
+  .../Python -I -c import time, os
+_token = "hermes_cli.main" ...
+verdict: (blank)       (PASS)
+
+=== NEGATIVE D: launcher opening present, NO Hermes import clause
+  .../Python -I -c import os, re, sys, time
+... (no hermes clause)
+verdict: (blank)       (PASS - opening alone is not identity)
+
+Detailed raw captures: 02-hermes-identity-positives-negatives.txt,
+02b-hermes-identity-live-positives.txt, 02c-hermes-identity-relaunch-wrapper.txt.
+(02-hermes-identity-negatives.txt is an earlier superseded capture where a non-detached
+ fixture walked up into the operator's own Claude session; the detached run above replaces it.)

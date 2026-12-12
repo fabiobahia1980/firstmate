@@ -1,0 +1,19 @@
+== control: launcher opening + Hermes import clause (steady state)
+$ ps -o args= -p 
+ps: Invalid (zero-length) process id
+verdict: [comm claude]  (expected: comm hermes)
+
+== negative C: Hermes token as assigned text, payload does NOT open with the launcher program
+$ ps -o args= -p 11519
+/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -I -c import time, os\012_token = "hermes_cli.main"\012if os.fork() > 0: os._exit(0)\012os.sets
+verdict: []  (expected empty)
+
+== negative D: launcher opening present, NO Hermes import clause
+$ ps -o args= -p 11564
+/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -I -c import os, re, sys, time\012if os.fork() > 0: os._exit(0)\012os.setsid()\012if os.fork() 
+verdict: []  (expected empty)
+
+== control: venv-sync relaunch wrapper opening (import sys, runpy;)
+$ ps -o args= -p 
+ps: Invalid (zero-length) process id
+verdict: [comm claude]  (expected: comm hermes)

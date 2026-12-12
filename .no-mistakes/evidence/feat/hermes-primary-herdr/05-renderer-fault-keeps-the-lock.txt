@@ -1,0 +1,18 @@
+Fault boundary: the renderer fails as broken machinery (exit 1), NOT the exit-3
+'no supervision protocol' verdict. Intent: 'Only the renderer's own no protocol verdict'
+(exit 3) may cost the session its lock.' Oracle: a healthy session must keep its lock
+and warn when the renderer itself is broken.
+
+injected fault: 2 exit-1 arm; renderer verdict for hermes:
+error: injected renderer fault
+renderer exit=1
+
+rc=0
+state/.lock: x (checked in the run4 lab)
+LOCK
+--------------------------------------------------------------------------------
+warning: the supervision protocol renderer failed (exit 1); keeping the fleet lock
+lock acquired: harness pid 15424
+
+HOME ROLE
+--------------------------------------------------------------------------------

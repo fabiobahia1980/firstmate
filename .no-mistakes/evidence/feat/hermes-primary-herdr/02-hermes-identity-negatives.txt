@@ -1,0 +1,22 @@
+== negative B (detached): installed ~/.hermes path in an unrelated argv
+$ ps -o args= -p 11223
+python3 /var/folders/4_/gxhh05gn4gl0g6krqrgydqdh0000gn/T//fm-hermes-live.x2fhHn/fakehome/.hermes/cache/scratch/probe.py
+verdict: []  (expected empty: the path alone is not identity)
+
+== negative C (detached): bare hermes token, no launcher opening
+pid=11253
+$ ps -o args= -p 11253
+/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -I -c import os, sys, time\012body = sys.stdin.read()\012if os.fork() > 0: 
+verdict: []  (expected empty)
+
+== negative D (detached): launcher opening but no Hermes import clause
+pid=11299
+$ ps -o args= -p 11299
+/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -I -c import os, sys, time\012body = sys.stdin.read()\012if os.fork() > 0: 
+verdict: []  (expected empty)
+
+== positive control (detached): venv-sync relaunch shape
+pid=11345
+$ ps -o args= -p 11345
+/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -I -c import os, sys, time\012body = sys.stdin.read()\012if os.fork() > 0: os._exit(0)\012os.setsid()\012if os.fork() > 0: os._exit(0)\
+verdict: []  (expected: comm hermes)

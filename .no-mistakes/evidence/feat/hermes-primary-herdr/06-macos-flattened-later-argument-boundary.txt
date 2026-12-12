@@ -1,0 +1,10 @@
+A live interpreter whose -c payload opens with the launcher program but carries NO
+Hermes clause; the Hermes clause sits in a LATER argv element.
+Oracle: docs/verification/hermes.md and the lib header now state this platform-dependent
+outcome: exact argv boundaries reject the smuggle, flattened ps argv cannot separate it.
+This host is macOS, so /proc is absent and the flattened branch decides.
+
+platform: Darwin  (/proc/2102/cmdline readable: no)
+$ ps -o args= -p 2102
+/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -I -c import os, re, sys, time\012if os.fork() > 0: os._exit(0)\012os.setsid()\012if os.fork() > 0: os._exit(0)\012
+verdict: [comm hermes]

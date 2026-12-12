@@ -1,0 +1,18 @@
+Real bin/fm-session-start.sh driven under a supported (codex-shaped) primary in a marked lab home.
+Oracle: the intent requires that only a harness with NO supervision protocol loses the lock,
+so a supported harness must still acquire it. A refusal that also caught codex would be wrong.
+
+rc=0
+state/.lock: PRESENT
+lock line 1: 6038
+
+
+================================================================================
+SESSION START - /var/folders/4_/gxhh05gn4gl0g6krqrgydqdh0000gn/T//fm-lab.Bpa7yp
+================================================================================
+
+LOCK
+--------------------------------------------------------------------------------
+lock acquired: harness pid 6038
+
+HOME ROLE

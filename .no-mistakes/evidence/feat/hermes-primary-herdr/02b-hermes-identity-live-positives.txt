@@ -1,0 +1,9 @@
+== control A: steady-state 0.23 launcher shape (opening import os, re, sys + Hermes import clause)
+$ ps -o args= -p 11769
+/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -I -c import os, re, sys, time\012_hermes_token = "from hermes_bootstrap import launch"\012if os.fork() > 0: os._ex
+verdict: [comm hermes]  (expected: comm hermes)
+
+== control E: venv-sync relaunch wrapper (opening import sys, runpy;)
+$ ps -o args= -p 11794
+/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -I -c import sys, runpy, os, time\012sys._hermes_relaunched = True\012_nested = "import os, re, sys; from hermes_bootstrap import launch"\012if os.fork() >
+verdict: []  (expected: comm hermes)
