@@ -1,0 +1,10 @@
+# Direct renderer verdicts from the REAL bin/fm-supervision-instructions.sh:
+harness=hermes  exit=3  stderr=error: hermes is a crewmate/scout adapter only; primary supervision is unsupported
+harness=claude  exit=0  stderr=
+harness=codex   exit=0  stderr=
+harness=cursor  exit=0  stderr=
+harness=omp     exit=0  stderr=
+harness=pi      exit=0  stderr=
+
+# unknown harness renders the unknown protocol (not exit 3):
+exit=0 stderr=

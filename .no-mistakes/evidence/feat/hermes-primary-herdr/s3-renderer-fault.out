@@ -1,0 +1,109 @@
+
+================================================================================
+SESSION START - /var/folders/4_/gxhh05gn4gl0g6krqrgydqdh0000gn/T//fm-lab.2SdR26
+================================================================================
+
+LOCK
+--------------------------------------------------------------------------------
+warning: the supervision protocol renderer failed (exit 1); keeping the fleet lock
+lock acquired: harness pid 75209
+
+HOME ROLE
+--------------------------------------------------------------------------------
+fm-role: user (default)
+
+BOOTSTRAP
+--------------------------------------------------------------------------------
+/var/folders/4_/gxhh05gn4gl0g6krqrgydqdh0000gn/T/fm-lab.2SdR26/faultbin/backends/herdr.sh: line 79: /var/folders/4_/gxhh05gn4gl0g6krqrgydqdh0000gn/T/fm-lab.2SdR26/bin/fm-composer-lib.sh: No such file or directory
+/var/folders/4_/gxhh05gn4gl0g6krqrgydqdh0000gn/T/fm-lab.2SdR26/faultbin/backends/herdr.sh: line 87: /var/folders/4_/gxhh05gn4gl0g6krqrgydqdh0000gn/T/fm-lab.2SdR26/bin/fm-transition-lib.sh: No such file or directory
+/var/folders/4_/gxhh05gn4gl0g6krqrgydqdh0000gn/T/fm-lab.2SdR26/faultbin/backends/herdr.sh: line 94: /var/folders/4_/gxhh05gn4gl0g6krqrgydqdh0000gn/T/fm-lab.2SdR26/bin/fm-agent-process-lib.sh: No such file or directory
+
+WAKE QUEUE
+--------------------------------------------------------------------------------
+(no queued wakes)
+injected renderer fault
+
+================================================================================
+READ-ONCE CONTRACT
+================================================================================
+Everything below is printed in full for this session start: every state/*.meta,
+a compact data/backlog.md listing, a bounded tail of every state/*.status,
+data/projects.md, data/secondmates.md, data/captain.md, data/captain-shared.md,
+and data/learnings.md.
+Do NOT re-read any of them after reading this digest, and do NOT bulk-read
+data/backlog.md or state/*.status: re-reading everything defeats the entire
+point of this command.
+
+Go to a source directly only when:
+  - this digest flagged it ABSENT (then rebuild or create it per AGENTS.md),
+  - its contents looked unparseable or corrupt,
+  - an individual full status log is needed for older wake-event history, or a
+    status line was capped and its tail matters (each task's full log path is
+    printed with its tail),
+  - a full task body is needed (bin/fm-tasks-axi.sh show <id> --full, or data/backlog.md),
+  - the backlog listing disclosed omitted queued items and this turn needs them,
+  - the NETWORK CHECKS section reported its checks still IN PROGRESS and this
+    turn needs their verdict (bin/fm-startup-network.sh report),
+  - or a STARTUP TRUNCATED banner named the stage that would have printed it, in
+    which case that stage's sources were never emitted and must be reconciled.
+
+================================================================================
+FLEET STATE
+================================================================================
+
+data/backlog.md
+--------------------------------------------------------------------------------
+ABSENT
+
+Work under way (state/*.meta)
+--------------------------------------------------------------------------------
+(none)
+
+Orphan status logs (state/*.status without matching .meta)
+--------------------------------------------------------------------------------
+(none)
+
+AFK
+--------------------------------------------------------------------------------
+absent
+
+================================================================================
+NETWORK CHECKS
+================================================================================
+completed off the startup path in 2s: GitHub authentication, dead-secondmate relaunch, secondmate convergence, pending handoff delivery, project clone refresh with its drift reporting, and inactive terminal-outcome reconciliation.
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+These ran AFTER the sections above were composed, so re-read any record a line here names.
+
+================================================================================
+CONTEXT
+================================================================================
+
+data/projects.md
+--------------------------------------------------------------------------------
+ABSENT
+
+data/secondmates.md
+--------------------------------------------------------------------------------
+ABSENT
+
+data/captain.md
+--------------------------------------------------------------------------------
+ABSENT
+
+data/captain-shared.md (shared, main-authoritative, read-only in secondmate homes)
+--------------------------------------------------------------------------------
+ABSENT
+
+data/learnings.md
+--------------------------------------------------------------------------------
+ABSENT
+
+================================================================================
+NEXT STEP
+================================================================================
+Follow the supervision operating instructions block above for harness 'claude'.
+This script never starts supervision itself.
+
+The digest above is complete for this session start. The READ-ONCE CONTRACT
+section near the top of it governs what may still be read from disk.

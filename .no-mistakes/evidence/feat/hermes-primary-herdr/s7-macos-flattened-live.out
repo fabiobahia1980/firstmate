@@ -1,0 +1,5 @@
+# macOS has no /proc, so the flattened ps line is the only argv source.
+launcher shape ps args: /opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -I -c import os, re, sys; sys.path....
+launcher ancestry: comm hermes
+smuggler ancestry: comm hermes
+(expected on macOS: both match, because the flattened line cannot separate the boundary; exact /proc branch rejects the smuggler, proven in s5)

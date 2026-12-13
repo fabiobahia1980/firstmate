@@ -1,0 +1,11 @@
+# exact-procfs branch: later-argument clause, HERMES matcher (pid 700) - expect reject
+reject (good)
+# exact-procfs branch: harness matcher (pid 700) - expect reject
+reject (good)
+# exact-procfs branch: real bootstrap (pid 701) via harness matcher - expect MATCH
+MATCH (good)
+# exact-procfs branch: hermes_cli.main (pid 702) - expect MATCH
+MATCH (good)
+# ~/.hermes install path in unrelated argv, no pid - expect reject
+reject (good): python3 ~/.hermes/cache/scratch/probe.py
+reject (good): node ~/.hermes/hermes-agent/tools/probe.js

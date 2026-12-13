@@ -1,0 +1,8 @@
+# flattened path, no pid (macOS has no /proc):
+MATCH  |python3 -c import os, re, sys; import time; time.sleep(30) from hermes_bootstrap import launch|
+reject |python3 -I -c import os, sys; print(1)|
+reject |python3 -c print("from hermes_bootstrap import launch")|
+reject |python3 -c import os -- note from hermes_bootstrap import launch|
+MATCH  |python3 -I -c import os, re, sys; sys.path.insert(0, "/x"); from hermes_bootstrap import launch|
+MATCH  |python3 -I -c import sys, runpy; sys._hermes_relaunched = True; exec("import os, re, sys; from hermes_bootstrap import launch")|
+MATCH  |python3 -I -c import os, re, sys; import hermes_cli.main|

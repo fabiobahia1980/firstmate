@@ -1,0 +1,8 @@
+# Real Hermes 0.23 launcher process on this machine (read-only inspection of an already-running process).
+pid=2002
+argv[0..3]: ~/.hermes/tools/python-3.14.9+20261021-darwin-arm64/bin/python3 -I -c import os, re, sys | import contextlib, hashlib, io, pathlib, shutil, subproces...
+
+bin/fm-harness.sh ancestry 2002 -> comm hermes
+
+# direct flattened matcher on this real argv:
+MATCH - real 0.23 launcher recognized
