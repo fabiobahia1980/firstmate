@@ -1,0 +1,4 @@
+shape: venv-sync relaunch wrapper (opens "import sys, runpy;", nests clause inside exec)
+pid=61850
+ppid=1
+ancestry=[comm hermes]

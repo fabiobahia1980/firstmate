@@ -1,0 +1,8 @@
+OWN_PID=74430
+ANCESTRY_RC=0
+ANCESTRY=comm hermes
+SELF_RC=0
+SELF=hermes
+LOCK_RC=0
+LOCK_OUT=lock acquired: harness pid 74430
+RECORDED_PID=74430
