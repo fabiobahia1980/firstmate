@@ -1,0 +1,17 @@
+genuine flat: /opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -I -c import os, re, sys; _boot = "from hermes_bootstrap import launch"; import time; time.sleep(20)
+smuggle flat: /opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -I -c import os, re, sys; import time; time.sleep(20) from hermes_bootstrap import launch
+FLAT LINES IDENTICAL: no
+genuine: pid-less=REJECT pid-only=MATCH line+pid=MATCH
+smuggle: pid-less=REJECT pid-only=REJECT line+pid=REJECT
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys, runpy; exec("import os, re, sys; from hermes_bootstrap import launch")
+                       ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 1, in <module>
+    import sys, runpy; exec("import os, re, sys; from hermes_bootstrap import launch")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'hermes_bootstrap'
+no-clause: pid-only=REJECT line+pid=REJECT
+runpy-wrapper: pid-only=REJECT line+pid=REJECT
+runpy-wrapper pid=99462 alive=yes
+runpy-wrapper: pid-only=MATCH line+pid=MATCH pid-less-flat=REJECT
